@@ -52,129 +52,18 @@
         MiamMCP — Démo WebMCP avec Symfony
     </div>
 
+    {{ webmcp_tools() }}
+
     <script>
-    (async function() {
+    (function() {
         const statusEl = document.getElementById('webmcp-status');
-
         if (!navigator.modelContext) {
-            statusEl.textContent = '❌ WebMCP non disponible (activez le flag Chrome ou utilisez le polyfill)';
+            statusEl.textContent = '❌ WebMCP non disponible';
             statusEl.className = 'status error';
-            console.warn('MiamMCP: navigator.modelContext non disponible.');
-            console.info('Activez chrome://flags/#enable-webmcp-testing ou ajoutez le polyfill @mcp-b/global.');
-            return;
+        } else {
+            statusEl.textContent = '✅ WebMCP actif (via WebMcpBundle)';
+            statusEl.className = 'status ok';
         }
-
-        // Tool 1 : Chercher des restaurants
-        await navigator.modelContext.registerTool({
-            name: 'search_restaurants',
-            description: 'Rechercher des restaurants par type de cuisine (italienne, japonaise, française, mexicaine, indienne) ou lister tous les restaurants disponibles.',
-            inputSchema: {
-                type: 'object',
-                properties: {
-                    cuisine: {
-                        type: 'string',
-                        description: 'Type de cuisine à rechercher (ex: japonaise, italienne). Laisser vide pour tous les restaurants.'
-                    }
-                }
-            },
-            execute: async ({ cuisine }) => {
-                const url = cuisine
-                    ? `/api/restaurants?cuisine=${encodeURIComponent(cuisine)}`
-                    : '/api/restaurants';
-                const response = await fetch(url);
-                const data = await response.json();
-                return {
-                    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }]
-                };
-            }
-        });
-
-        // Tool 2 : Voir le menu d'un restaurant
-        await navigator.modelContext.registerTool({
-            name: 'get_menu',
-            description: 'Obtenir la carte complète (liste des plats avec prix) d\'un restaurant spécifique à partir de son identifiant.',
-            inputSchema: {
-                type: 'object',
-                properties: {
-                    restaurant_id: {
-                        type: 'number',
-                        description: 'L\'identifiant du restaurant dont on veut voir le menu.'
-                    }
-                },
-                required: ['restaurant_id']
-            },
-            execute: async ({ restaurant_id }) => {
-                const response = await fetch(`/api/restaurants/${restaurant_id}/menu`);
-                const data = await response.json();
-                return {
-                    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }]
-                };
-            }
-        });
-
-        // Tool 3 : Passer une commande
-        await navigator.modelContext.registerTool({
-            name: 'place_order',
-            description: 'Passer une commande de plats dans un restaurant. Nécessite l\'ID du restaurant, le nom du client et la liste des plats avec leurs quantités.',
-            inputSchema: {
-                type: 'object',
-                properties: {
-                    restaurant_id: {
-                        type: 'number',
-                        description: 'L\'identifiant du restaurant.'
-                    },
-                    customer_name: {
-                        type: 'string',
-                        description: 'Le nom du client pour la commande.'
-                    },
-                    items: {
-                        type: 'array',
-                        description: 'Liste des plats à commander.',
-                        items: {
-                            type: 'object',
-                            properties: {
-                                dish_id: { type: 'number', description: 'L\'identifiant du plat.' },
-                                quantity: { type: 'number', description: 'La quantité souhaitée.' }
-                            },
-                            required: ['dish_id', 'quantity']
-                        }
-                    }
-                },
-                required: ['restaurant_id', 'items']
-            },
-            execute: async ({ restaurant_id, customer_name, items }) => {
-                const response = await fetch('/api/orders', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ restaurant_id, customer_name, items })
-                });
-                const data = await response.json();
-                return {
-                    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }]
-                };
-            }
-        });
-
-        // Tool 4 : Voir les commandes en cours (pas de lien sur la page !)
-        await navigator.modelContext.registerTool({
-            name: 'get_pending_orders',
-            description: 'Recuperer la liste de toutes les commandes en cours (status pending). Cette information n\'est pas visible sur la page, seul cet outil permet d\'y acceder.',
-            inputSchema: {
-                type: 'object',
-                properties: {}
-            },
-            execute: async () => {
-                const response = await fetch('/api/orders');
-                const data = await response.json();
-                return {
-                    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }]
-                };
-            }
-        });
-
-        statusEl.textContent = '✅ 4 outils WebMCP enregistrés';
-        statusEl.className = 'status ok';
-        console.log('MiamMCP: 4 outils WebMCP enregistrés ✅');
     })();
     </script>
 </body>

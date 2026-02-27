@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "24960fdb2f7c3c9881ca59e6a90717fd",
+    "content-hash": "94ba6dc1cbcbd698f22474d4c1ae832c",
     "packages": [
         {
             "name": "composer/semver",
@@ -7545,6 +7545,79 @@
                 "source": "https://github.com/webmozarts/assert/tree/2.1.5"
             },
             "time": "2026-02-18T14:09:36+00:00"
+        },
+        {
+            "name": "yoanbernabeu/webmcp-bundle",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/Users/yoanbernabeu/YoanDev/WebMcpBundle",
+                "reference": "e07423011e2caacaf18b85fc84a63441c0d7485a"
+            },
+            "require": {
+                "php": ">=8.2",
+                "symfony/config": "^6.4|^7.0|^8.0",
+                "symfony/dependency-injection": "^6.4|^7.0|^8.0",
+                "symfony/http-kernel": "^6.4|^7.0|^8.0",
+                "symfony/routing": "^6.4|^7.0|^8.0",
+                "twig/twig": "^3.0|^4.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.64",
+                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "phpunit/phpunit": "^11.0",
+                "symfony/phpunit-bridge": "^6.4|^7.0|^8.0"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "YoanBernabeu\\WebMcpBundle\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "YoanBernabeu\\WebMcpBundle\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test:phpunit": [
+                    "./vendor/bin/phpunit tests --testdox --colors=always"
+                ],
+                "test:phpstan": [
+                    "./vendor/bin/phpstan analyse"
+                ],
+                "test:cs": [
+                    "./vendor/bin/php-cs-fixer fix --dry-run --stop-on-violation --using-cache=no"
+                ],
+                "test:cs-fix": [
+                    "./vendor/bin/php-cs-fixer fix --using-cache=no"
+                ],
+                "test:all": [
+                    "@test:phpstan",
+                    "@test:cs",
+                    "@test:phpunit"
+                ],
+                "test:fast": [
+                    "@test:phpunit"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Yoan Bernabeu",
+                    "homepage": "https://yoandev.co"
+                }
+            ],
+            "description": "Expose Symfony routes as Web MCP tools via PHP attributes",
+            "transport-options": {
+                "relative": false
+            }
         }
     ],
     "packages-dev": [
@@ -9984,7 +10057,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "yoanbernabeu/webmcp-bundle": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
